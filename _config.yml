@@ -1,0 +1,36 @@
+title: Knowledge Base
+tagline: Engineering writeups from shipped production systems
+description: >-
+  Deep, practical engineering guides written from production code — the trade-offs,
+  the build steps, and the bugs that only appear once real users arrive.
+author: Euel Fantaye
+url: "https://heavye.github.io"
+baseurl: "/Knowledge_Base"
+github_username: heavye
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - LICENSE
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+
+sass:
+  style: compressed
+
+defaults:
+  - scope: { path: "guides" }
+    values: { layout: "guide" }

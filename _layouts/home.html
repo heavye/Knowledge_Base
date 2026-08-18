@@ -1,0 +1,61 @@
+---
+layout: base
+---
+{% assign guides = site.pages | where_exp: "p", "p.layout == 'guide'" | sort: "updated" | reverse %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Knowledge base</p>
+    <h1>Engineering writeups from<br>systems that shipped.</h1>
+    <p class="lede">{{ page.lede }}</p>
+  </div>
+</section>
+
+<section class="finder">
+  <div class="finder-inner">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 15.4 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search guides — try “webhook”, “auth”, “polling”" autocomplete="off" spellcheck="false" aria-describedby="q-hint">
+      <kbd class="slash-hint">/</kbd>
+    </label>
+    <p id="q-hint" class="hint"><span data-result-count>{{ guides | size }}</span> guide{% if guides.size != 1 %}s{% endif %} · searches full text, not just titles</p>
+
+    <ul class="guide-list" data-results>
+      {% for g in guides %}
+      <li class="guide-card" data-card>
+        <a class="guide-link" href="{{ g.url | relative_url }}">
+          <div class="guide-main">
+            <h2>{{ g.title }}</h2>
+            <p class="guide-sub">{{ g.subtitle }}</p>
+            <p class="guide-meta">
+              {% if g.stack %}<span class="stack">{{ g.stack }}</span>{% endif %}
+              <span class="dot" aria-hidden="true">·</span>
+              <span>{{ g.content | number_of_words | divided_by: 220 | plus: 1 }} min read</span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span>Updated {{ g.updated | date: "%b %Y" }}</span>
+            </p>
+          </div>
+          <ul class="tags">{% for t in g.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p class="empty" data-empty hidden>No guide matches that. Try a broader term — or <a href="https://github.com/{{ site.github_username }}/Knowledge_Base/issues" rel="noopener">request one</a>.</p>
+  </div>
+</section>
+
+<section class="shape">
+  <div class="shape-inner">
+    <h2 class="shape-h">Every guide follows the same seven beats</h2>
+    <p class="shape-lede">Ordered for someone building, not browsing.</p>
+    <ol class="beats">
+      <li><span>Why this approach</span><em>The trade-off against the obvious alternative, in a table</em></li>
+      <li><span>The mechanism</span><em>A sequence diagram — who talks to whom, in what order</em></li>
+      <li><span>Reference layout</span><em>Which files exist and what each one owns</em></li>
+      <li><span>Build it</span><em>Numbered steps, real code, no pseudocode</em></li>
+      <li><span>Testing locally</span><em>Including the one debugging command that actually helps</em></li>
+      <li><span>Ship checklist</span><em>Security and correctness items cheap to add, expensive to omit</em></li>
+      <li><span>Limits</span><em>Where the approach does not fit, stated plainly</em></li>
+    </ol>
+  </div>
+</section>

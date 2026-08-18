@@ -1,4 +1,14 @@
-# Telegram bot login — how it works, and how to build it
+---
+layout: guide
+title: "Telegram bot login"
+subtitle: "Passwordless sign-in that yields a verified phone number — deep link, contact share, webhook, polling"
+description: "How to build passwordless Telegram bot login: the trade-off against the Login Widget, the 8-message handshake, 9 build steps with real code, and the security checklist."
+permalink: /guides/telegram-bot-login/
+updated: 2026-08-18
+tags: [auth, telegram, node, prisma, react-native, security]
+stack: "Express 5 · Prisma · Postgres · Next.js · Expo"
+mermaid: true
+---
 
 > **What this is:** a one-tap sign-in flow with no password, no SMS cost, and no phone
 > number typed by hand. The user taps a button, lands in your Telegram bot, taps

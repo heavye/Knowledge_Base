@@ -1,0 +1,26 @@
+---
+layout: base
+---
+<article class="guide">
+  <header class="guide-head">
+    <a class="back" href="{{ '/' | relative_url }}">← All guides</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="guide-standfirst">{{ page.subtitle }}</p>{% endif %}
+    <p class="guide-meta">
+      {% if page.stack %}<span class="stack">{{ page.stack }}</span><span class="dot" aria-hidden="true">·</span>{% endif %}
+      <span>{{ content | number_of_words | divided_by: 220 | plus: 1 }} min read</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>Updated {{ page.updated | date: "%d %b %Y" }}</span>
+    </p>
+    {% if page.tags %}<ul class="tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+
+  <div class="prose">{{ content }}</div>
+
+  <footer class="guide-foot">
+    <p>Found an error, or hit a case this doesn't cover?
+      <a href="https://github.com/{{ site.github_username }}/Knowledge_Base/issues/new?title={{ page.title | url_encode }}" rel="noopener">Open an issue</a> —
+      corrections are the most useful thing you can send.</p>
+    <p class="foot-src"><a href="https://github.com/{{ site.github_username }}/Knowledge_Base/blob/main{{ page.path | remove_first: '' | prepend: '/' }}" rel="noopener">View this page's source</a></p>
+  </footer>
+</article>

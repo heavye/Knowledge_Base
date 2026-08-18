@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heavye.github.io/Knowledge_Base/sitemap.xml

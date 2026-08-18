@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} — {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip_newlines }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="{% if page.layout == 'guide' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | strip_newlines }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='25' font-size='26'>📓</text></svg>">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script>
+    // set theme before paint — no flash
+    (function () {
+      var t = localStorage.getItem("kb-theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  {% seo title=false %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="bar">
+      <a class="wordmark" href="{{ '/' | relative_url }}">
+        <span class="wordmark-k">kb</span><span class="wordmark-slash">/</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Guides</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+        <a href="https://github.com/{{ site.github_username }}/Knowledge_Base" rel="noopener">Source</a>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></g></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">{{ content }}</main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <p class="foot-name">{{ site.author }}</p>
+      <p class="foot-links">
+        <a href="https://github.com/{{ site.github_username }}" rel="noopener">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/{{ site.github_username }}/Knowledge_Base/blob/main/LICENSE" rel="noopener">MIT</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/{{ site.github_username }}/Knowledge_Base/issues" rel="noopener">Corrections welcome</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {% if page.mermaid %}
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    const isDark = () => {
+      const t = document.documentElement.getAttribute("data-theme");
+      return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    };
+    const render = () => {
+      // rouge wraps fences as div.language-mermaid > div.highlight > pre > code
+      const blocks = document.querySelectorAll("div.language-mermaid, pre > code.language-mermaid");
+      blocks.forEach((el) => {
+        const code = el.tagName === "CODE" ? el : el.querySelector("code");
+        const target = el.tagName === "CODE" ? el.parentElement : el;
+        if (!code || !target) return;
+        const d = document.createElement("div");
+        d.className = "mermaid";
+        d.textContent = code.textContent;
+        target.replaceWith(d);
+      });
+      mermaid.initialize({ startOnLoad: false, theme: isDark() ? "dark" : "neutral",
+        themeVariables: { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: "13px" } });
+      mermaid.run({ querySelector: ".mermaid" });
+    };
+    render();
+    window.addEventListener("kb:themechange", () => location.reload());
+  </script>
+  {% endif %}
+</body>
+</html>
