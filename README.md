@@ -14,6 +14,7 @@ arrive. Written so someone outside my codebase can follow along.
 | Guide | What it covers | Stack |
 |---|---|---|
 | [Telegram bot login](./guides/telegram-bot-login.md) | Passwordless sign-in via a Telegram bot: deep link → contact share → webhook → polling. Yields a **verified phone number**, which the Telegram Login Widget can't. Works in Expo Go with no native module. | Express 5 · Prisma · Postgres · Next.js · Expo |
+| [Context as a build artifact](./guides/context-as-a-build-artifact.md) | Working with AI coding agents over months: four maintained artifacts with different lifetimes, a session handover protocol, chokepoint doctrine, and gates that make "done" mean something. Includes [templates](./templates). | Any codebase · Claude Code, Cursor, Copilot |
 
 ## The shape of a guide
 
