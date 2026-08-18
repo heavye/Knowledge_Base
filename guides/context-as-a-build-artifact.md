@@ -306,7 +306,67 @@ Not by asking the agent. By watching for these:
 
 ---
 
-## 6. Ship checklist
+## 6. Pacing — the layer that isn't a file
+
+Four artifacts cover what the agent needs to know. There's a fifth input the whole system runs
+on and no file can hold: **how well you are currently thinking.** It belongs in this guide
+rather than a wellness aside, because AI collaboration attacks it in a specific and measurable
+way.
+
+Writing code by hand is self-limiting. It's slow, it's physical, and fatigue shows up as typos
+long before it shows up as bad architecture. Reviewing generated code is neither of those
+things. It's fast, it feels effortless, and there is always a next thing already proposed. So
+sessions run for hours past the point where your judgment is still worth having, and nothing in
+the loop mentions it. I've finished sessions with a headache and no idea how long I'd been
+sitting there.
+
+**The cost isn't the tiredness, it's the rework.** The pattern is consistent: decisions made
+deep in a long session get reverted at the start of the next one. The code was fine. The
+*direction* was wrong. You pay for that ground twice, and the second payment includes unpicking
+the first.
+
+There's a reason this bites harder here than ordinary overwork. **An agent implements a bad
+decision faithfully, immediately, and at scale.** Your judgment is the only bottleneck left in
+the loop, and velocity multiplies whatever that judgment produces — including the wrong call.
+Tired, fast, and well-assisted is how you end up with four hundred confident lines pointed in
+the wrong direction.
+
+So treat it the way this guide treats everything else: make it a gate, not willpower.
+
+**Declare the end before you start.** A session gets a scope and an end condition written into
+`CURRENT` *before* the first edit — "ship the auth fix, then stop" — not an open-ended intention
+to work until something feels finished. Open-ended is what runs six hours.
+
+**Use the handover as a sobriety test.** This is the useful trick, and it's free: if you can't
+write a coherent `CURRENT` block — a clear statement of where things stand and what's next — you
+are too tired to be making decisions, and the honest move is to stop mid-task and let the log
+say so. A handover you can't write is data, not an inconvenience.
+
+**Put irreversible actions behind an alertness rule, in doctrine:**
+
+```markdown
+## Session limits
+No deploys, schema changes, force-pushes, or opportunistic refactors late in
+a long session. Reversible work only when tired; the irreversible kind waits
+for a fresh session. A tired session's job is to write a clean handover,
+not to ship.
+```
+
+**Treat rework as a metric.** When you revert yesterday's direction, log it as rework in the
+session entry. Two or three of those in a row is not a discipline problem — it's evidence your
+sessions are longer than your judgment lasts, and the fix is structural.
+
+**Believe the physical signal.** A headache is a gate that fired. Ignoring it is the same
+failure mode as ignoring a test suite that's always red: the signal is real, you just trained
+yourself to read it as noise.
+
+None of this is about working less. It's that the artifacts in this guide exist to stop
+expensive mistakes, and by a wide margin the most expensive ones I've made were made at hour
+six.
+
+---
+
+## 7. Ship checklist
 
 - [ ] Doctrine is **constraints, not description** — and short enough to be read, not skimmed
 - [ ] A never-rename register exists, with the consequence of renaming each item stated
@@ -321,10 +381,13 @@ Not by asking the agent. By watching for these:
 - [ ] Noisy gates have a baseline rule so they don't get abandoned
 - [ ] No secrets in any of these files — reference where they live
 - [ ] Everything is committed with the code, so it versions alongside what it describes
+- [ ] Sessions have a **declared end condition**, written before the first edit
+- [ ] Irreversible actions — deploys, schema changes, force-pushes — are gated on being alert,
+      written into doctrine rather than left to judgment at hour six
 
 ---
 
-## 7. Limits
+## 8. Limits
 
 Stated plainly, because the genre is full of overclaiming.
 
@@ -333,6 +396,9 @@ Stated plainly, because the genre is full of overclaiming.
   workstream. I haven't run it that way and won't pretend to know how it behaves.
 - **It costs minutes per session, forever.** Rewriting the handover and pruning facts is real
   upkeep. It pays for itself, but the bill never stops arriving.
+- **It assumes an operator in reasonable shape.** Every artifact here is a decision aid, and
+  decision aids don't help a decision-maker who is past their useful hours. See §6 — this was
+  the most expensive lesson of the lot.
 - **It does not replace review.** The system prevents architectural drift and unverified claims.
   It does nothing about a subtly wrong algorithm that passes every gate.
 - **Rituals rot fastest.** They encode infrastructure, and infrastructure changes without asking.

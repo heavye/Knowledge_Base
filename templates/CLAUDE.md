@@ -53,6 +53,16 @@ don't chase.>
 
 Report failures plainly; never mark work done that isn't verified.
 
+## Session limits
+
+<Reversible work only when tired; irreversible work waits for a fresh
+session. Written here rather than left to judgment in the moment, because
+judgment is the thing that has degraded.>
+
+No <deploys / schema changes / force-pushes / opportunistic refactors> late
+in a long session. A tired session's job is to write a clean handover, not
+to ship.
+
 ## Operating docs
 
 - `<docs/HANDOVER.md>` — session state and the append-only log

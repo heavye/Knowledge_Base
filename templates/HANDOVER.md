@@ -28,6 +28,10 @@ what just landed, what is deployed where. Not a changelog — a snapshot.>
 **NEXT INTENDED TASK:** <one task, specific enough to start on. If there are
 several, rank them and name the top one.>
 
+**END CONDITION FOR THIS SESSION:** <written BEFORE the first edit — "ship
+the auth fix, then stop". Open-ended sessions are the ones that run six
+hours and produce work the next session reverts.>
+
 **Known-unstable / do not trust:** <anything mid-migration, any claim you
 could not verify this session>
 
@@ -41,4 +45,7 @@ could not verify this session>
 - **Shipped:** <what landed, with commit refs>
 - **Decided:** <a decision and, more importantly, what was rejected and why>
 - **Learned:** <anything that should become a durable fact — then write it as one>
+- **Rework:** <anything reverted from a previous session, and why. Two or
+  three of these in a row means sessions are outlasting judgment — treat it
+  as a structural signal, not a discipline one.>
 - **Left open:** <what the next session inherits>
