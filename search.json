@@ -7,5 +7,5 @@ layout: null
   "subtitle": {{ g.subtitle | jsonify }},
   "tags": {{ g.tags | join: " " | jsonify }},
   "url": {{ g.url | relative_url | jsonify }},
-  "body": {{ g.content | markdownify | strip_html | replace: "  ", " " | strip_newlines | truncate: 12000 | jsonify }}
+  "body": {{ g.content | markdownify | strip_html | strip_newlines | replace: "    ", " " | replace: "   ", " " | replace: "  ", " " | jsonify }}
 }{% unless forloop.last %},{% endunless %}{% endfor %}]
